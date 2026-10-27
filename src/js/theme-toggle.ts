@@ -34,12 +34,13 @@ export type ThemeMeta = {
 
 export const THEME_STORAGE_KEY = "thalia-theme";
 
+/** `swatch` is the pack's `--thalia-paper` (UI uses paper fill + accent border via CSS). */
 export const THEMES: ThemeMeta[] = [
-  { id: "system", label: "System", scheme: "system", swatch: "linear-gradient(135deg,#ffffff 50%,#212529 50%)" },
+  { id: "system", label: "System", scheme: "system", swatch: "linear-gradient(135deg,#ffffff 50%,#2b3035 50%)" },
   { id: "light", label: "Light", scheme: "light", swatch: "#ffffff" },
-  { id: "dark", label: "Dark", scheme: "dark", swatch: "#212529" },
+  { id: "dark", label: "Dark", scheme: "dark", swatch: "#2b3035" },
   { id: "thalia", label: "Thalia", scheme: "light", swatch: "#ffffff" },
-  { id: "thalia-dark", label: "Thalia Dark", scheme: "dark", swatch: "#212529" },
+  { id: "thalia-dark", label: "Thalia Dark", scheme: "dark", swatch: "#2b3035" },
   { id: "solarized-light", label: "Solarized Light", scheme: "light", swatch: "#fdf6e3" },
   { id: "solarized-dark", label: "Solarized Dark", scheme: "dark", swatch: "#002b36" },
   { id: "rose-pine-dawn", label: "Rosé Pine Dawn", scheme: "light", swatch: "#faf4ed" },
@@ -47,7 +48,7 @@ export const THEMES: ThemeMeta[] = [
   { id: "rose-pine", label: "Rosé Pine", scheme: "dark", swatch: "#191724" },
   { id: "dracula", label: "Dracula", scheme: "dark", swatch: "#282a36" },
   { id: "monokai", label: "Monokai", scheme: "dark", swatch: "#272822" },
-  { id: "agency", label: "Bootstrap Agency", scheme: "light", swatch: "#ffc800" },
+  { id: "agency", label: "Bootstrap Agency", scheme: "light", swatch: "#ffffff" },
 ];
 
 const BY_ID = Object.fromEntries(THEMES.map((t) => [t.id, t])) as Record<ThemeId, ThemeMeta>;

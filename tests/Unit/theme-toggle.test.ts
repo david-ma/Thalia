@@ -90,6 +90,17 @@ describe('theme-toggle registry', () => {
     expect(scss).toMatch(/div\.page\s*\{[\s\S]*background-color:\s*var\(--thalia-paper/)
   })
 
+  test('palette swatch uses paper fill and accent border; labels use sans', () => {
+    const main = fs.readFileSync(path.join(root, 'src/css/main.scss'), 'utf8')
+    const themes = fs.readFileSync(path.join(root, 'src/css/thalia-themes.scss'), 'utf8')
+    const template = fs.readFileSync(path.join(root, 'src/views/partials/theme-toggle.hbs'), 'utf8')
+    expect(main).toMatch(/\.theme-toggle__swatch\s*\{[\s\S]*background-color:\s*var\(--thalia-paper/)
+    expect(main).toMatch(/\.theme-toggle__swatch\s*\{[\s\S]*border:[^;]*var\(--thalia-accent/)
+    expect(main).toMatch(/\.theme-toggle__menu \.theme-toggle__item\s*\{[\s\S]*font-family:\s*var\(--thalia-font-sans/)
+    expect(themes).toMatch(/\.theme-toggle__item\[data-theme-set="thalia-dark"\]/)
+    expect(template).not.toMatch(/theme-toggle__swatch"[^>]*style=/)
+  })
+
   test('early boot registry and dark schemes stay in sync', () => {
     const boot = fs.readFileSync(path.join(root, 'src/views/partials/theme-boot.hbs'), 'utf8')
     const idsFromObject = (name: 'KNOWN' | 'DARK') => {

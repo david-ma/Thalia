@@ -43,6 +43,20 @@ div.page {
   background: var(--thalia-paper, #fff);
 }
 
+// Palette items scope pack tokens (see thalia-themes.scss) so each row can
+// preview that theme's paper fill, accent border, and sans font.
+.theme-toggle__menu .theme-toggle__item {
+  font-family: var(--thalia-font-sans, inherit);
+}
+
+// button.theme-toggle__item {
+//   border: 2px solid var(--thalia-accent, #0d6efd);
+//   // border: 3px solid var(--thalia-ink, #0d6efd);
+//   // Make the margin use --thalia-ink? How do we do this?
+//   // Add an extra border?
+
+//   margin-right: var(--thalia-ink, 0.45rem);
+// }
 .theme-toggle__swatch {
   display: inline-block;
   width: 0.85rem;
@@ -50,11 +64,21 @@ div.page {
   border-radius: 0.2rem;
   margin-right: 0.45rem;
   vertical-align: -0.1rem;
-  border: 1px solid var(--thalia-line, rgba(0, 0, 0, 0.12));
+  box-sizing: border-box;
+  background-color: var(--thalia-paper, #fff);
+  border: 3px solid var(--thalia-accent, #0d6efd);
+}
+
+// System has no single pack — half light / half dark paper, Thalia accent border.
+.theme-toggle__item[data-theme-set="system"] .theme-toggle__swatch {
+  background: linear-gradient(135deg, #ffffff 50%, #2b3035 50%);
+  border-color: #0d6efd;
 }
 
 .theme-toggle__menu .theme-toggle__item.active {
   font-weight: 600;
+  // gradient of ink to accent
+  background: linear-gradient(to right, var(--thalia-ink, #212529), var(--thalia-accent, #0d6efd));
 }
 
 /* Agency fixed-top: outline button readable on dark navbar */

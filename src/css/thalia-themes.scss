@@ -806,3 +806,52 @@
 }
 
 // Mermaid invert lives on the card in markdown.scss (per-diagram toggle + dark default).
+
+// Palette dropdown: scope each pack onto its menu item so the swatch/label can
+// use that theme's --thalia-paper, --thalia-accent, and --thalia-font-sans
+// without flipping the page theme. (System is handled in main.scss.)
+.theme-toggle__item[data-theme-set="thalia"],
+.theme-toggle__item[data-theme-set="light"] {
+  @include thalia-theme-thalia;
+}
+
+.theme-toggle__item[data-theme-set="thalia-dark"],
+.theme-toggle__item[data-theme-set="dark"] {
+  @include thalia-theme-thalia-dark;
+}
+
+.theme-toggle__item[data-theme-set="solarized-light"] {
+  @include thalia-theme-solarized-light;
+}
+
+.theme-toggle__item[data-theme-set="solarized-dark"] {
+  @include thalia-theme-solarized-dark;
+}
+
+.theme-toggle__item[data-theme-set="rose-pine"] {
+  @include thalia-theme-rose-pine;
+}
+
+.theme-toggle__item[data-theme-set="rose-pine-moon"] {
+  @include thalia-theme-rose-pine-moon;
+}
+
+.theme-toggle__item[data-theme-set="rose-pine-dawn"] {
+  @include thalia-theme-rose-pine-dawn;
+}
+
+.theme-toggle__item[data-theme-set="dracula"] {
+  @include thalia-theme-dracula;
+}
+
+.theme-toggle__item[data-theme-set="monokai"] {
+  @include thalia-theme-monokai;
+}
+
+.theme-toggle__item[data-theme-set="agency"] {
+  @include thalia-theme-agency;
+}
+
+.theme-toggle__item[data-theme-set="system"] {
+  @include thalia-theme-thalia;
+}

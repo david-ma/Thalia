@@ -64,6 +64,10 @@ palette renders every public pack. A site may override the partial by basename
 from its own `src/`, but should usually pass parameters to the framework partial
 instead.
 
+In the palette menu, each row scopes that pack’s tokens onto the item so the
+swatch fills with `--thalia-paper`, borders with `--thalia-accent`, and the
+label uses `--thalia-font-sans`. System keeps a split light/dark paper swatch.
+
 ## Token contract
 
 Every pack must define the same `--thalia-*` properties. The contract is broad

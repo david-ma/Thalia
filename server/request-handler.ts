@@ -1,3 +1,4 @@
+import { observeAuthenticatedRequest } from './authenticated-request-observer'
 /**
  * A class based interpretation of the logic from website.ts
  *
@@ -106,6 +107,10 @@ export class RequestHandler {
     // Same URL stem: pdf (in public/…) wins over markdown (src/…) when both exist.
     RequestHandler.checkPathExploit(this)
       .then(this.website.routeGuard.handleRequestChain.bind(this.website.routeGuard, this))
+      .then(async (request) => {
+        await observeAuthenticatedRequest(request)
+        return request
+      })
       .then(RequestHandler.tryController)
       .then((rh) => RequestHandler.tryStaticFile('dist', rh))
       .then(RequestHandler.tryScss)

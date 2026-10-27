@@ -200,6 +200,9 @@ export type SmugMugSiteOptions = {
 }
 
 export interface RawWebsiteConfig {
+  /** Runs after successful authentication/authorisation, including GETs; failures are logged and ignored. */
+  onAuthenticatedRequest?: (this: Website, requestInfo: import('./server').RequestInfo) => void | Promise<void>
+
   domains?: string[]
   controllers?: Record<string, NestedControllerMap>
   routes?: RouteRule[] | RoleRouteRule[]

@@ -1780,7 +1780,7 @@ export const docsIndex: Controller = (
   website: Website,
   requestInfo: RequestInfo,
 ) => {
-  if (website.env !== 'development') {
+  if (requestInfo.node_env !== 'development') {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
     res.end('404 Not Found')
     return

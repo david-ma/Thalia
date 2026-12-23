@@ -97,11 +97,14 @@ Thalia’s request handler is a chain. In broad strokes it tries:
 - SCSS (`src/css`)
 - TypeScript-to-browser-JS (`src/js`)
 - Handlebars templates (`src/**/*.hbs`)
-- Markdown (`src/**/*.md`)
-- `public/`, then `docs/`, then `data/`
-- framework `public/` + directory index + 404
+- PDF, Markdown, then CSV/TSV
+- directory listings (development only)
+- `public/`, then `docs/` (development only), then `data/`
+- framework `public/`, then 404
 
-Built-in Markdown serving only resolves under project/framework `src/`. For Markdown elsewhere (e.g. generated files under `data/`), import helpers from **`thalia/markdown`** (`renderMarkdownPage`, `parseFrontMatter`, …) in your own controller and keep path allow-lists in the site.
+Only servers configured with `node_env: "development"` search the project `docs/` directory or list it at `/docs`. This includes raw files, compressed assets and PDF lookup.
+
+Built-in Markdown resolves under project/framework `src/` and, in development, project `docs/`. For Markdown elsewhere (e.g. generated files under `data/`), import helpers from **`thalia/markdown`** (`renderMarkdownPage`, `parseFrontMatter`, …) in your own controller and keep path allow-lists in the site.
 
 ## Tests
 

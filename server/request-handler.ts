@@ -104,6 +104,8 @@ export class RequestHandler {
 
     // Handler chain: path exploit → route guard → controller → dist → scss → ts → hbs → pdf → md → csv
     // → public → docs → data → thalia public → folder index (dev) → 404
+    // Only development requests may search the project docs root. Other roots still
+    // participate in normal fallback, even when the same filename exists in docs.
     // Same URL stem: pdf (in public/…) wins over markdown (src/…) when both exist.
     RequestHandler.checkPathExploit(this)
       .then(this.website.routeGuard.handleRequestChain.bind(this.website.routeGuard, this))
@@ -121,7 +123,7 @@ export class RequestHandler {
       .then(RequestHandler.tryCsv)
       .then(RequestHandler.showFolderIndex)
       .then((rh) => RequestHandler.tryStaticFile('public', rh))
-      .then((rh) => RequestHandler.tryStaticFile('docs', rh))
+      .then((rh) => rh.requestInfo.node_env === 'development' ? RequestHandler.tryStaticFile('docs', rh) : rh)
       .then((rh) => RequestHandler.tryStaticFile('data', rh))
       .then((rh) => RequestHandler.tryStaticFile('public', rh, true)) // Serve assets from the thalia root
       .then(RequestHandler.fileNotFound)
@@ -499,6 +501,7 @@ export class RequestHandler {
     }
 
     for (const folder of RequestHandler.pdfStaticFolders) {
+      if (folder === 'docs' && rh.requestInfo.node_env !== 'development') continue
       for (const rel of candidates) {
         const filePath = path.join(rh.rootPath, folder, rel)
         try {
@@ -612,7 +615,7 @@ export class RequestHandler {
       } catch {
         return null
       }
-      if (decoded === '..' || decoded === '') return null
+      if (decoded === '..' || decoded === '' || decoded.includes('/') || decoded.includes('\\')) return null
       out.push(decoded)
     }
     return out.join('/')
@@ -641,7 +644,7 @@ export class RequestHandler {
       if (fs.existsSync(thalia) && fs.statSync(thalia).isFile()) return thalia
 
       // If development, serve from /docs as well
-      if (rh.website.env === 'development') {
+      if (rh.requestInfo.node_env === 'development') {
         const docs = path.join(rh.rootPath, 'docs', mdPath)
         if (fs.existsSync(docs) && fs.statSync(docs).isFile()) return docs
       }

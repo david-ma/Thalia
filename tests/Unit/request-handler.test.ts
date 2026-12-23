@@ -71,6 +71,8 @@ describe('RequestHandler decodePathnameForFilesystemLookup', () => {
 
   test('invalid percent-encoding returns null', () => {
     expect(decodePathnameForFilesystemLookup('/foo%')).toBeNull()
+    expect(decodePathnameForFilesystemLookup('/one%2Ftwo')).toBeNull()
+    expect(decodePathnameForFilesystemLookup('/one%5Ctwo')).toBeNull()
   })
 
   test('filesystemRelativePath matches decodePathnameForFilesystemLookup', () => {
